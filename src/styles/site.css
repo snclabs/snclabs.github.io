@@ -1283,3 +1283,8 @@ html[data-motion='static'] .hero-ambient { opacity: .5; }
 
 /* Preserve the full headline paint area throughout the entrance. */
 .hero h1 .title-mask { overflow: visible; }
+
+/* Static links to the project pages, readable without scripts. */
+.project-links { margin-top: 28px; }
+.project-links p { margin: 0 0 8px; font-size: .85rem; letter-spacing: .04em; opacity: .75; }
+.project-links ul { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 0; list-style: none; }

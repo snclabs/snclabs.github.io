@@ -5,13 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-seo.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "npm run build && npm run verify && playwright test",
     "performance": "node scripts/performance.mjs",
     "probe": "node scripts/interaction-probe.mjs",
     "capture": "node scripts/capture-preview.mjs",
-    "verify": "node scripts/verify-source.mjs"
+    "verify": "node scripts/verify-source.mjs && node scripts/verify-seo.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
