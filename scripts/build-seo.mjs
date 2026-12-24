@@ -106,7 +106,7 @@ ${urls.map((url) => `  <url><loc>${url}</loc></url>`).join('\n')}
 
 await fs.writeFile(path.join(dist, 'llms.txt'), `# SNC Labs
 
-> SNC Labs (에스앤씨) develops and operates SAP and web-based business systems, and publishes open-source tools for AI applications: CtxVault, ScriptMesh and SpliceCache.
+> SNC Labs (에스앤씨) develops and operates SAP and web-based business systems, and publishes open-source software: CtxVault, ScriptMesh and SpliceCache for AI applications, and PlantFlowDB for plant connection networks.
 
 ## Open-source projects
 
