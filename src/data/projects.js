@@ -100,6 +100,41 @@ export const projects = [
       ['Roadmap', 'ROADMAP.md'], ['Changelog', 'CHANGELOG.md'],
     ],
   },
+  {
+    slug: 'plant-flow',
+    name: 'PlantFlowDB',
+    title: 'PlantFlowDB — database for plant piping, cooling water and power connection networks',
+    version: '0.1.0',
+    language: 'Java',
+    license: 'Apache-2.0',
+    tagline: 'A database that understands the physical network of a plant: memory layout, versioned state and virtual scenarios in one engine.',
+    taglineKo: '공장의 물리 네트워크를 이해하는 데이터베이스. 메모리 배치, 버전 관리되는 상태, 가상 시나리오를 한 엔진에서 처리합니다.',
+    description: 'PlantFlowDB is a special-purpose database for the connection networks of a plant, such as piping, process cooling water (PCW) and power. It stores assets, links and zones by stable id, lays the graph out in memory for the operations that are actually run (CSR adjacency, structure-of-arrays state, selectable orderings), keeps topology version, data version and layout epoch apart, updates zone aggregates incrementally and exactly, and runs virtual what-if scenarios on copy-on-write state without touching committed data. It is a research MVP written in Java 21 with no runtime dependencies.',
+    descriptionKo: 'PlantFlowDB는 공장의 배관, 공정 냉각수(PCW), 전력 같은 연결망을 위한 특수 목적 데이터베이스입니다. 설비·연결·구역을 안정 ID로 저장하고, 실제로 실행되는 연산에 맞춰 그래프를 메모리에 배치하며(CSR 인접 배열, 필드별 상태 배열, 선택 가능한 순열), 연결망 버전·상태 버전·배치 세대를 분리합니다. 구역 집계를 정확하게 증분 갱신하고, 커밋된 데이터를 건드리지 않고 가상 시나리오를 실행합니다. Java 21로 작성한 연구용 MVP이며 런타임 의존성이 없습니다.',
+    keywords: ['industrial database', 'graph database', 'process cooling water', 'PCW', 'semiconductor fab utility', 'digital twin', 'CSR graph layout', 'vertex reordering', 'incremental aggregation', 'what-if scenario', 'Java'],
+    features: [
+      'Assets, links and zones by stable id; physical indices never appear in the log or the API.',
+      'Memory layouts chosen per workload: random, depth-first, breadth-first, reverse Cuthill-McKee, zone blocks, access weighted.',
+      'Three separate versions: topology version, data version and layout epoch; readers pin a snapshot and a layout is switched atomically.',
+      'Exact incremental zone sums, verified against full recomputation; a missing reading is never replaced by zero.',
+      'Virtual scenarios on copy-on-write state blocks, executed in minimal or dense (lane tile) mode.',
+      'Every result carries the versions it used, its unit, quality, status and whether newer data exists.',
+      'Write-ahead log and checkpoints; recovery from a torn write or a damaged checkpoint.',
+      'Read-only towards the plant: no route or statement writes to a control system.',
+    ],
+    uses: [
+      'Zone-level cooling demand of semiconductor fab equipment with sensor quality',
+      'Connectivity of a piping or power network now or at an earlier version',
+      'Comparing a planned operating state with the committed one before maintenance',
+      'Research on access-pattern-aware graph layout for repeated analyses',
+    ],
+    notFor: 'It does not replace PLC, DCS or SIS control and protection logic. The built-in model is a linear reference network, not a site-validated hydraulic model; performance figures are measurements of this implementation on one machine.',
+    quickstart: 'sh scripts/build.sh\njava -jar dist/plantflow.jar demo\njava -jar dist/plantflow.jar serve --insecure-no-auth --demo',
+    docs: [
+      ['Design mapping', 'docs/design-mapping.md'], ['Query language', 'docs/query-language.md'], ['HTTP API', 'docs/http-api.md'],
+      ['Benchmarks', 'docs/bench/README.md'], ['Changelog', 'CHANGELOG.md'],
+    ],
+  },
 ];
 
 export const pageUrl = (project) => `${SITE}/${project.slug}/`;
